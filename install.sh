@@ -468,6 +468,8 @@ finish() {
   place "$stage/mod/Titanfall2VR.dll" TF2VR/plugins/Titanfall2VR.dll
   place "$stage/mod/xr_probe.exe" TF2VR/tools/xr_probe.exe
   place "$stage/mod/crash_monitor.exe" TF2VR/tools/crash_monitor.exe
+  # Steam playtime support (mod 1.0.33 and later); older packages don't have it
+  [ ! -f "$stage/mod/steam_api64.dll" ] || place "$stage/mod/steam_api64.dll" TF2VR/tools/steam_api64.dll
   place "$stage/mod/launch.json" TF2VR/tools/launch.json
   place_tree "$stage/mod/mods" TF2VR/mods
   place_tree "$stage/assets" TF2VR
