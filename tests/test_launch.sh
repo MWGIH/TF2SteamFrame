@@ -80,7 +80,7 @@ install -m644 "$REPO/lib/tf2vr_frame.py" "$STATE/lib/tf2vr_frame.py"
 install -m644 "$REPO/lib/setup_progress.exe" "$STATE/lib/setup_progress.exe"
 S="$STATE/stage"
 mkdir -p "$S/mod/patches" "$S/mod/mods/Titanfall2VR.Cockpit" "$S/ns/R2Northstar/plugins"
-for f in asset_patcher.exe xr_probe.exe crash_monitor.exe Titanfall2VR.dll; do echo "$f" > "$S/mod/$f"; done
+for f in asset_patcher.exe xr_probe.exe crash_monitor.exe Titanfall2VR.dll steam_api64.dll; do echo "$f" > "$S/mod/$f"; done
 echo '{"arguments": ["-profile={profile}", "-w", "{width}"], "vrArguments": ["+fps_max", "0"]}' > "$S/mod/launch.json"
 echo mod > "$S/mod/mods/Titanfall2VR.Cockpit/mod.json"
 echo ns > "$S/ns/NorthstarLauncher.exe"; echo dll > "$S/ns/R2Northstar/Northstar.dll"
@@ -104,6 +104,7 @@ grep -q '^run |.*setup_progress.exe |Z:.*asset_patcher.log |Z:.*asset_patcher.ex
 [ ! -e "$STATE/setup-pending" ] || fail "setup-pending is cleared"
 [ -f "$GAME/TF2VR/mods/x/file.txt" ] && [ -f "$GAME/Titanfall2VRLauncher.exe" ] && [ -f "$GAME/TF2VR/plugins/Titanfall2VR.dll" ] \
   || fail "finish places the mod in the game folder"
+[ -f "$GAME/TF2VR/tools/steam_api64.dll" ] || fail "finish places steam_api64.dll next to crash_monitor.exe"
 ok "first launch builds the assets inside Steam's runtime and installs the mod"
 grep -q '^run |C:\\Program Files\\Electronic Arts\\EA Desktop\\EA Desktop\\EADesktop.exe' "$CALLS" || fail "EA app started"
 line=$(grep 'crash_monitor.exe' "$CALLS") || fail "crash_monitor.exe started"
