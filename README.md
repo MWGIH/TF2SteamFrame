@@ -1,12 +1,28 @@
-# Titanfall 2 VR on the Steam Frame and Steam Machine
+# Titanfall 2 VR on a Steam Machine, streaming to the Steam Frame
 
-Play [CircuitLord's Titanfall 2 VR mod](https://github.com/CircuitLord/CircuitLordVRModInstaller) with a Steam Frame, in either of two ways:
+Play [CircuitLord's Titanfall 2 VR mod](https://github.com/CircuitLord/CircuitLordVRModInstaller) on a **Steam Machine** (or any x86_64 Linux PC with Steam), and stream it to a VR headset:
 
-- **On the Steam Frame by itself**, with no PC to stream from. Steam's own x86 emulation (FEX) and Proton on the Frame run the game.
-- **On a Steam Machine, streaming to the Steam Frame** through SteamVR. The game runs natively on the Steam Machine, which is the smoother option. This also works on any x86_64 Linux PC with Steam.
-- **On a Steam Machine, streaming to another headset with Steam Link**, such as a Meta Quest 3. The game runs on the Steam Machine the same way; only the headset differs.
+- **To the Steam Frame** through SteamVR.
+- **To another headset with Steam Link**, such as a Meta Quest 3 or Pico 4 Ultra.
 
-The install is the same one command on both. The official installer only runs on Windows, and [tf2vr-linux](https://github.com/Monkellie/tf2vr-linux) runs the game outside Steam, which doesn't work on the Frame. This repo installs the same mod files, but starts the game through Steam itself, so it works the same way on either device.
+The game runs natively on the Steam Machine; the headset only shows the stream. CircuitLord's own Linux installer runs only on the Frame's ARM chip, so this repo is the way to install the mod on an x86 Steam Machine.
+
+> [!IMPORTANT]
+> **Playing directly on the Steam Frame, with no Steam Machine? Use CircuitLord's official Frame installer instead of this repo.** Since December 2026 CircuitLord ships a standalone Steam Frame build of the mod, with eye-tracked foveated rendering and other Frame-specific tuning, so it runs much better on the headset than this repo's route did. On the Frame, in desktop mode, open Konsole and run:
+>
+> ```sh
+> curl -fsSL https://raw.githubusercontent.com/CircuitLord/CircuitLordVRModInstaller/main/install-frame.sh | bash
+> ```
+>
+> It adds CircuitLord's installer to your Steam library; open it from there to install and play Titanfall 2 VR. For help with it, use [CircuitLord's Discord](https://discord.gg/MTKwud2cCP).
+>
+> **If you installed this repo on the Frame before, uninstall it first**, because both put the mod in the same game folder:
+>
+> ```sh
+> ~/TF2SteamFrame/install.sh --uninstall
+> ```
+>
+> Then restart the Frame once (Titanfall 2's launch options are cleared during the restart) before running CircuitLord's installer.
 
 - Your normal Titanfall 2 stays playable: add `-flat` to start it without VR.
 - Everything is downloaded from the official release links and checked against the official checksums. This repo contains no game or mod files.
@@ -14,11 +30,11 @@ The install is the same one command on both. The official installer only runs on
 
 > Made with AI assistance and a human in the loop; see [AI disclosure](#ai-disclosure).
 >
-> **Status: runs in VR on a Steam Frame; performance testing in progress.** Titanfall 2 VR starts and plays in full VR on a real Frame. It also runs in VR on a Steam Machine streaming to the Frame, or to a Meta Quest 3 with Steam Link, as long as you start it from inside VR (see [Playing on a Steam Machine](#playing-on-a-steam-machine-streaming-to-the-frame)). Both are otherwise largely untested: it can be stuttery and soft-looking, and settings are still being worked out. See [What isn't known yet](#what-isnt-known-yet). For updates, keep an eye on the [Gaming on Steam YouTube channel](https://youtube.com/@gaming_onsteam). Reports welcome.
+> **Status: works on a Steam Machine streaming to the Steam Frame, a Meta Quest 3 or a Pico 4 Ultra**, as long as you start it from inside VR (see [Playing on a Steam Machine](#playing-on-a-steam-machine-streaming-to-the-frame)). The stream connection can drop at times; see [What isn't known yet](#what-isnt-known-yet). For updates, keep an eye on the [Gaming on Steam YouTube channel](https://youtube.com/@gaming_onsteam). Reports welcome.
 
 ## Based on
 
-This repo adapts two existing projects for the Steam Frame. All credit for the mod and the Linux groundwork goes to their authors:
+This repo adapts these projects to run through Steam on SteamOS. All credit for the mod and the Linux groundwork goes to their authors:
 
 | Project | What it is | What this repo uses from it |
 |---|---|---|
@@ -29,9 +45,9 @@ This repo adapts two existing projects for the Steam Frame. All credit for the m
 
 ## Install
 
-The steps are the same on a Steam Frame and a Steam Machine: do them on the device that runs the game (the Frame by itself, or the Steam Machine you stream from). Start the game once, run one command, then restart.
+Do these steps on the Steam Machine, not the headset. (To play directly on the Frame, use [CircuitLord's Frame installer](#titanfall-2-vr-on-a-steam-machine-streaming-to-the-steam-frame) instead.) Start the game once, run one command, then restart.
 
-**0. Steam Machine only: install SteamVR.** SteamVR isn't installed on a Steam Machine by default, and it's what streams the game to the Frame. Search for **SteamVR** in the Steam Store and install it (it's free). Start it once with the Frame connected so it finishes setting up. Skip this step on the Frame by itself: VR is built in there. The installer warns you if SteamVR is missing on a Steam Machine.
+**0. Install SteamVR.** SteamVR isn't installed on a Steam Machine by default, and it's what streams the game to the headset. Search for **SteamVR** in the Steam Store and install it (it's free). Start it once with the headset connected so it finishes setting up. The installer warns you if SteamVR is missing.
 
 **1. Start Titanfall 2 once the normal way.** Install Titanfall 2 in Steam and press Play. Sign in to the EA app when it appears, wait for the game's main menu, then quit. This sets up the EA app and the game's Wine prefix, which VR reuses.
 
@@ -50,14 +66,14 @@ The command:
 - copies Microsoft's VC++ runtime into the game's prefix and applies the audio fix,
 - sets Titanfall 2's launch options for you during a restart, which it offers to do at the end.
 
-It never closes Steam: on the Frame and the Steam Machine, Steam is the device's interface, and closing it ends your session. Steam also overwrites its settings file whenever it saves, so launch options can't be written while it runs. Instead, the installer leaves a small one-time job that sets them during the next restart, in the moment Steam is closed: as the device shuts down after Steam has exited, or as it starts up before Steam does.
+It never closes Steam: on a Steam Machine, Steam is the device's interface, and closing it ends your session. Steam also overwrites its settings file whenever it saves, so launch options can't be written while it runs. Instead, the installer leaves a small one-time job that sets them during the next restart, in the moment Steam is closed: as the device shuts down after Steam has exited, or as it starts up before Steam does.
 
 **4. Restart.** At the end, the installer asks `Restart now? [Y/n]`: press Enter and the device restarts. (If you said no, restart later from Steam menu → **Power** → **Restart**.) Titanfall 2's launch options are set during the restart; there's nothing to paste. You can check them afterwards in Titanfall 2 → gear icon → **Properties** → **General** → **Launch options**: they look like this, with your own home folder:
 ```
 /home/steamos/.local/share/tf2vr-frame/tf2vr-frame-launch %command%
 ```
 
-**5. Play.** On the Frame by itself: put the headset on and press **Play** on Titanfall 2. On a Steam Machine: see [Playing on a Steam Machine](#playing-on-a-steam-machine-streaming-to-the-frame). The first launch builds the mod's game assets first, which takes a few minutes: a small window shows a progress bar with the percentage done, and the game starts by itself when it reaches 100%. After that, Play goes straight into VR.
+**5. Play.** See [Playing on a Steam Machine](#playing-on-a-steam-machine-streaming-to-the-frame): start VR from the headset first, then Titanfall 2 from inside VR. The first launch builds the mod's game assets first, which takes a few minutes: a small window shows a progress bar with the percentage done, and the game starts by itself when it reaches 100%. After that, Play goes straight into VR.
 
 Nothing needs installing with `pacman`, and SteamOS's read-only system isn't touched: everything goes into your home folder and the game folder. You need an internet connection and about 4 GB of free space: the first launch builds about 3 GB of game files.
 
@@ -79,7 +95,7 @@ Add these after `bash -s --` in the command above, or pass them to `~/TF2SteamFr
 
 ## Play
 
-Press **Play** in Steam. The launcher starts the EA app, waits for it to sign in, then starts the VR mod.
+Start VR from the headset, then press **Play** on Titanfall 2 from inside VR (see below). The launcher starts the EA app, waits for it to sign in, then starts the VR mod.
 
 **Normal, flat game:** add `-flat` after `%command%` in the launch options, or switch it for every launch:
 ```sh
@@ -91,7 +107,7 @@ Anything else you put after `%command%` is passed to the game, for example `+map
 
 ### Playing on a Steam Machine, streaming to the Frame
 
-Nothing in the install is Frame-specific: on a Steam Machine (or any x86_64 Linux PC with Steam) it finds Steam, the game and Proton the same way. The game runs natively there instead of through emulation, so it should run much more smoothly. This route has been confirmed working on a Steam Machine with the Frame.
+This route has been confirmed working on a Steam Machine with the Frame. It also works on any x86_64 Linux PC with Steam.
 
 1. Install SteamVR from the Steam Store, if you haven't yet. It isn't installed by default.
 2. Do the [install steps](#install) on the Steam Machine.
@@ -106,7 +122,7 @@ If you use a Decky Loader plugin that changes games' launch options, make sure i
 
 ### Other headsets with Steam Link
 
-The same Steam Machine install also streams to headsets that run the Steam Link app. This has been confirmed working with a Meta Quest 3. Other Steam Link headsets, such as the Pico 4 Ultra, should work the same way but haven't been tried yet.
+The same Steam Machine install also streams to headsets that run the Steam Link app. This has been confirmed working with a Meta Quest 3 and a Pico 4 Ultra.
 
 1. Do steps 1 and 2 above on the Steam Machine.
 2. Put the headset on and connect to the Steam Machine with the Steam Link app. SteamVR starts on the Steam Machine.
@@ -167,6 +183,8 @@ Logs worth attaching to an issue, collected after the game has closed:
 
 ## How it works
 
+This repo was first written to run the mod on the Steam Frame by itself, before CircuitLord released his own Frame build, so the notes below still describe the Frame as well. The same approach is what runs the game on a Steam Machine.
+
 ### What stopped the mod from running on the Frame
 
 Both existing ways of running the mod assume a PC:
@@ -193,15 +211,11 @@ The patch is found by its pattern rather than at a fixed offset, writes the new 
 
 ## What isn't known yet
 
-Performance testing is in progress; follow the [Gaming on Steam YouTube channel](https://youtube.com/@gaming_onsteam) for updates.
+For updates, follow the [Gaming on Steam YouTube channel](https://youtube.com/@gaming_onsteam).
 
-- **VR from Proton games in standalone mode** (confirmed on a Frame): the mod's OpenXR output reaches the headset through Proton's `wineopenxr`, and the game plays in full VR. It shows flat for a moment at startup before switching to the headset.
-- **Performance** (being tested): Titanfall 2 plus the VR mod runs under x86 emulation on a mobile GPU, and is currently a bit stuttery and soft-looking. The mod renders at the resolution SteamVR asks for, so sharpness follows SteamVR's render resolution setting (which can be set per game); raising it costs frame rate. Lowering the game's own Video settings (shadows, effects, ambient occlusion, model detail) eases the load. The EA app has to stay open, so the launcher gives it the lowest CPU priority while the game runs.
 - **Streaming from a Steam Machine** (being tested): it plays in VR on the Frame, a Quest 3 and a Pico 4 Ultra, but the stream connection drops at times on both the Frame and the Pico. The game runs entirely on the Steam Machine, so this is the wireless link: use the Frame's USB wireless adapter on the Steam Machine, or connect the Steam Machine to the router by Ethernet, and lower the streaming bitrate if it keeps dropping. `install.sh --diagnose` lists SteamVR's streaming events to help find the cause.
-- **How Steam starts the game on the Frame** (confirmed on a Frame): Steam starts Titanfall 2 through the EA app's link (`proton waitforexitandrun steam2ea://launchgame/1237970?...`) rather than `Titanfall2.exe`. The wrapper puts the game folder's `Titanfall2.exe` in the link's place and carries on as usual.
-- **The EA app on the Frame.** It has to install and sign in through Steam's normal first launch, as on any Linux device.
-
-The same approach also works on x86 SteamOS (Steam Deck, Steam Machine) and desktop Linux with Steam; see [Playing on a Steam Machine](#playing-on-a-steam-machine-streaming-to-the-frame).
+- **The EA app has to stay open** while you play, because Northstar needs it signed in. The launcher gives it the lowest CPU priority while the game runs.
+- **Playing directly on the Frame with this repo** still works, but runs under x86 emulation and is stuttery and soft-looking. CircuitLord's official Frame build is much better tuned for the headset; see the note at the [top](#titanfall-2-vr-on-a-steam-machine-streaming-to-the-steam-frame).
 
 ## Tests
 
@@ -216,7 +230,7 @@ bash tests/test_launch.sh               # the launch wrapper against a simulated
 
 This repo was written with the help of AI (Anthropic's Claude), with a human in the loop. Martin ([MWGIH](https://github.com/MWGIH)) set the goals, directed the work and reviews every change before it's merged. The AI investigated the original projects, wrote the scripts, tests and documentation, and checked the audio fix against the mod's binary.
 
-It runs in VR on Steam Frame hardware, but performance testing is still in progress (see [What isn't known yet](#what-isnt-known-yet)), so please report anything that doesn't work. The mod itself, Northstar and the projects in [Based on](#based-on) are their authors' own work.
+It has been tested on a Steam Machine streaming to a Steam Frame, a Meta Quest 3 and a Pico 4 Ultra; please report anything that doesn't work. The mod itself, Northstar and the projects in [Based on](#based-on) are their authors' own work.
 
 ## Credits
 
